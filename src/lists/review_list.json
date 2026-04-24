@@ -1,0 +1,14 @@
+[
+  {
+    "id": 101,
+    "movieId": 1,
+    "rating": 5,
+    "comment": "Excelente"
+  },
+  {
+    "id": 102,
+    "movieId": 1,
+    "rating": 4,
+    "comment": "Muito bom"
+  }
+]
