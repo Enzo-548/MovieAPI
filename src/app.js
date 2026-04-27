@@ -1,6 +1,6 @@
 const Movie = require("./models/Movie");
 const Review = require("./models/Review");
-const { parseToEntity, parseToEntityField } = require("./parser/parser");
+const { parseToEntity, parseToEntityField, format_file } = require("./parser/parser");
 const { movieSchema, reviewSchema } = require("./schemas/schemas");
 
 // ===============================
@@ -122,6 +122,46 @@ function getMoviesWithReviews() {
 }
 
 // ===============================
+// BOOTSTRAP (LOAD INICIAL)
+// ===============================
+function loadInitialData() {
+  try {
+    const moviesData = format_file("movie_list.json");
+    const reviewsData = format_file("review_list.json");
+
+    if (!moviesData || !reviewsData) {
+      throw new Error("Erro ao carregar arquivos JSON");
+    }
+
+    // garantir array
+    const movies = Array.isArray(moviesData) ? moviesData : [moviesData];
+    const reviews = Array.isArray(reviewsData) ? reviewsData : [reviewsData];
+
+    // carregar filmes
+    movies.forEach((m) => {
+      try {
+        createMovie(m);
+      } catch (err) {
+        console.log("Erro ao carregar movie:", err.message);
+      }
+    });
+
+    // carregar reviews
+    reviews.forEach((r) => {
+      try {
+        createReview(r);
+      } catch (err) {
+        console.log("Erro ao carregar review:", err.message);
+      }
+    });
+
+    console.log("✅ Dados iniciais carregados");
+  } catch (err) {
+    console.log("❌ Falha no bootstrap:", err.message);
+  }
+}
+
+// ===============================
 // EXPORTS
 // ===============================
 module.exports = {
@@ -138,5 +178,6 @@ module.exports = {
   deleteReview,
   getReviewsByMovie,
 
-  getMoviesWithReviews
+  getMoviesWithReviews,
+  loadInitialData
 };

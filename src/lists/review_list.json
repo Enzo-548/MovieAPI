@@ -1,14 +1,50 @@
 [
   {
-    "id": 101,
-    "movieId": 1,
+    "id": 103,
+    "movieId": 2,
     "rating": 5,
-    "comment": "Excelente"
+    "comment": "Obra-prima"
   },
   {
-    "id": 102,
-    "movieId": 1,
+    "id": 104,
+    "movieId": 2,
     "rating": 4,
-    "comment": "Muito bom"
+    "comment": "Complexo mas incrível"
+  },
+  {
+    "id": 105,
+    "movieId": 3,
+    "rating": 5,
+    "comment": "Melhor filme de herói"
+  },
+  {
+    "id": 106,
+    "movieId": 3,
+    "rating": 3,
+    "comment": "Bom, mas superestimado"
+  },
+  {
+    "id": 107,
+    "movieId": 4,
+    "rating": 5,
+    "comment": "Impactante"
+  },
+  {
+    "id": 108,
+    "movieId": 4,
+    "rating": 4,
+    "comment": "Muito bem dirigido"
+  },
+  {
+    "id": 109,
+    "movieId": 5,
+    "rating": 5,
+    "comment": "Revolucionário"
+  },
+  {
+    "id": 110,
+    "movieId": 5,
+    "rating": 4,
+    "comment": "Clássico"
   }
 ]

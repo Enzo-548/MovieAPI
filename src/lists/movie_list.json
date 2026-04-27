@@ -1,8 +1,34 @@
-{
-  "id": 1,
-  "name": "Inception",
-  "desc": "A thief who steals corporate secrets through dream-sharing technology.",
-  "director": "Christopher Nolan",
-  "year": 2010,
-  "genre": "Sci-Fi"
-}
+[
+  {
+    "id": 2,
+    "name": "Interstellar",
+    "desc": "A team travels through a wormhole in space to ensure humanity's survival.",
+    "director": "Christopher Nolan",
+    "year": 2014,
+    "genre": "Sci-Fi"
+  },
+  {
+    "id": 3,
+    "name": "The Dark Knight",
+    "desc": "Batman faces the Joker, a criminal mastermind who plunges Gotham into chaos.",
+    "director": "Christopher Nolan",
+    "year": 2008,
+    "genre": "Action"
+  },
+  {
+    "id": 4,
+    "name": "Parasite",
+    "desc": "A poor family schemes to become employed by a wealthy family.",
+    "director": "Bong Joon-ho",
+    "year": 2019,
+    "genre": "Drama"
+  },
+  {
+    "id": 5,
+    "name": "The Matrix",
+    "desc": "A hacker discovers reality is a simulation and joins a rebellion.",
+    "director": "The Wachowskis",
+    "year": 1999,
+    "genre": "Sci-Fi"
+  }
+]

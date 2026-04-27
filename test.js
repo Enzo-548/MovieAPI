@@ -11,6 +11,10 @@ const {
   getMovie,
   deleteMovie,
   createReview,
+  updateMovie,
+  updateReview,
+  putMovie,
+  putReview,
   getReview,
   deleteReview,
   getReviewsByMovie,
@@ -197,7 +201,105 @@ test(
   Array.isArray(db)
 );
 
-// 14. delete movie
+// ===============================
+// 🔧 PUT TESTS (Movie)
+// ===============================
+
+// 17. updateMovie válido
+updateMovie(movie.getId(), {
+  name: "Inception Updated"
+});
+
+test(
+  "Update Movie válido",
+  "Inception Updated",
+  getMovie(movie.getId()).name
+);
+
+// 18. updateMovie parcial
+updateMovie(movie.getId(), {
+  genre: "Drama"
+});
+
+test(
+  "Update Movie parcial",
+  "Drama",
+  getMovie(movie.getId()).genre
+);
+
+// 19. updateMovie inexistente
+const resultUpdateInvalido = updateMovie(9999, {
+  name: "Ghost Movie"
+});
+
+test(
+  "Update Movie inexistente",
+  null,
+  resultUpdateInvalido
+);
+
+// 20. updateMovie tipo inválido
+try {
+  updateMovie(movie.getId(), {
+    year: "dois mil e dez"
+  });
+
+  test("Update Movie tipo inválido", true, false);
+} catch (e) {
+  test("Update Movie tipo inválido", true, true);
+}
+
+// ===============================
+// 🔧 PUT TESTS (Review)
+// ===============================
+
+// 21. updateReview válido
+updateReview(rawReview.id, {
+  rating: 3
+});
+
+test(
+  "Update Review válido",
+  3,
+  getReview(rawReview.id).rating
+);
+
+// 22. updateReview comentário
+updateReview(rawReview.id, {
+  comment: "Updated review"
+});
+
+test(
+  "Update Review comentário",
+  "Updated review",
+  getReview(rawReview.id).comment
+);
+
+// 23. updateReview inexistente
+const reviewInvalida = updateReview(9999, {
+  rating: 1
+});
+
+test(
+  "Update Review inexistente",
+  null,
+  reviewInvalida
+);
+
+// 24. updateReview tipo inválido
+try {
+  updateReview(rawReview.id, {
+    rating: "excelente"
+  });
+
+  test("Update Review tipo inválido", true, false);
+} catch (e) {
+  test("Update Review tipo inválido", true, true);
+}
+
+// ===============================
+// 25. delete movie
+// ===============================
 deleteMovie(movie.getId());
 
 test(
@@ -206,7 +308,9 @@ test(
   getMovie(movie.getId()) === null
 );
 
-// 15. delete review
+// ===============================
+// 26. delete review
+// ===============================
 deleteReview(rawReview.id);
 
 test(
@@ -215,7 +319,9 @@ test(
   getReview(rawReview.id) === null
 );
 
-// 16. estabilidade geral
+// ===============================
+// 27. estabilidade geral
+// ===============================
 test(
   "Sistema estável após operações",
   true,

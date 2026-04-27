@@ -12,11 +12,14 @@ const {
   putReview,
   deleteReview,
   getReviewsByMovie,
-  getMoviesWithReviews
+  getMoviesWithReviews,
+  loadInitialData
 } = require("./src/app");
 
 const app = express();
 const PORT = 8080;
+
+loadInitialData();
 
 // ===============================
 // MIDDLEWARE
@@ -102,7 +105,8 @@ app.get("/reviews/:id", (req, res) => {
 });
 
 app.get("/movies/:id/reviews", (req, res) => {
-  res.json(getReviewsByMovie(req.params.id));
+  const movieId = Number(req.params.id);
+  res.json(getReviewsByMovie(movieId));
 });
 
 app.post("/reviews", (req, res) => {
